@@ -1,0 +1,86 @@
+body {
+	font-family: Arial, sans-serif;
+	margin: 3px;
+	padding: 0;
+	background-color: #0f0700;
+}
+
+/* Stil für das Raster */
+.bingo-container {
+	display: grid;
+	grid-template-columns: 1fr 1fr 1fr 1fr; /* Erste und letzte Spalte haben automatische Breite, die mittleren zwei Spalten nehmen den verbleibenden Platz ein */
+	grid-gap: 3px; /* Abstand von 20 Pixeln zwischen den Kacheln */
+}
+
+/* Stil für die Kacheln */
+.bingo-tile {
+	width: 30vw; /* Breite der Kacheln */
+	height: 30vw; /* Höhe der Kacheln */
+	background-color: grey; /* Hintergrundfarbe der Kacheln */
+	text-align: center; /* Zentrieren des Texts horizontal */
+	font-size: 0.71em;
+	cursor: pointer; /* Zeiger ändern, wenn über die Kachel gehovert wird */
+	word-wrap: break-word; /* Hinzufügen eines Zeilenumbruchs für langen Text */
+	overflow-wrap: break-word; /* Worttrennung für längere Wörter */
+	padding: 2px;
+	/* Zentrieren des Texts vertikal */
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	font-family: Helvetica, Arial, sans-serif; /* Schriftart festlegen */
+}
+
+
+/* Hover-Effekt: Hintergrundfarbe ändert sich bei Klick */
+.bingo-tile:hover {
+	background-color: grey;
+}
+
+/* Klick-Effekt: Hintergrundfarbe ändert sich bei Klick auf Grün */
+.bingo-tile.clicked {
+	background-color: green;
+}
+
+/* Stil für den BINGO-Schriftzug */
+.bingo-text {
+	display: none; /* Standardmäßig ausgeblendet */
+	font-size: 24px;
+	font-weight: bold;
+	color: white;
+	background-color: green;
+	text-align: center;
+	line-height: 100px;
+	margin-top: 10px; /* 10 Pixel nach unten verschieben */
+	width: 200px; /* Breite auf 200px setzen */
+	margin: 100px auto; /* Automatische Seitenumrandung für die horizontale Zentrierung */
+	position: fixed; /* Elementpositionierung festlegen */
+	left: 50%; /* Element von der Mitte des Bildschirms aus zentrieren */
+	transform: translateX(-50%); /* Zurückverschieben um die Hälfte der Elementbreite, um das Element vollständig zu zentrieren */
+	font-family: Helvetica, Arial, sans-serif; /* Schriftart festlegen */
+}
+
+/* Stil für den NEW Button */
+#new-button {
+	font-size: 24px; /* Schriftgröße erhöhen */
+	padding: 15px 30px; /* Innenabstand erhöhen */
+	margin-top: 20px;
+	position: fixed; /* Elementpositionierung festlegen */
+	left: 50%; /* Element von der Mitte des Bildschirms aus zentrieren */
+	transform: translateX(-50%); /* Zurückverschieben um die Hälfte der Elementbreite, um das Element vollständig zu zentrieren */
+	font-family: Helvetica, Arial, sans-serif; /* Schriftart festlegen */
+	}
+		
+@media screen and (min-width: 500px) {
+	.bingo-tile {
+		width: 200px;
+		height: 120px;
+		font-size: 18px;
+	}
+	
+	.bingo-container {
+		grid-gap: 20px;
+		grid-template-columns: repeat(4, minmax(calc(25% - 15px), 1fr));
+		justify-items: center; /* Horizontale Ausrichtung der Elemente in den Zellen */
+	}
+}
